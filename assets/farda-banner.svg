@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">FARDA — Simulador de vida militar no Brasil</title>
+  <desc id="desc">Arte original do jogo FARDA: alojamento militar à noite, recrutas em silhueta e indicadores de saúde, fadiga e moral, no estilo visual escuro e oliva do jogo.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#12160f"/><stop offset="1" stop-color="#252d1e"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10151c"/><stop offset="1" stop-color="#2a3340"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#303822"/><stop offset="1" stop-color="#14180f"/></linearGradient>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 19.5H20" stroke="#e6e0c8" stroke-opacity=".025"/></pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grain)"/>
+  <circle cx="928" cy="258" r="190" fill="#c9a54a" opacity=".08" filter="url(#soft)"/>
+  <rect x="32" y="32" width="1136" height="566" rx="10" fill="none" stroke="#4a5436" stroke-width="2"/>
+  <path d="M48 128H1152" stroke="#4a5436" stroke-dasharray="5 9"/>
+  <g font-family="Courier New, monospace">
+    <rect x="66" y="64" width="46" height="46" rx="5" fill="#c9a54a"/>
+    <path d="M79 99V75h20v5H85v5h12v5H85v9z" fill="#1b2016"/>
+    <text x="128" y="94" fill="#e6e0c8" font-size="18" font-weight="700" letter-spacing="3">SIMULADOR NARRATIVO · BRASIL</text>
+    <text x="66" y="250" fill="#c9a54a" font-size="104" font-weight="700" letter-spacing="13">FARDA</text>
+    <text x="74" y="300" fill="#e6e0c8" font-size="26" font-family="Georgia, serif">Uma vida de escolhas dentro e fora do quartel.</text>
+    <text x="74" y="346" fill="#9aa085" font-size="17" letter-spacing="2">QUATRO MODOS · HISTÓRIA PERSISTENTE · SUAS DECISÕES</text>
+  </g>
+  <g transform="translate(70 395)" font-family="Courier New, monospace" font-size="13" font-weight="700" letter-spacing="1">
+    <rect width="204" height="42" rx="4" fill="#262d1e" stroke="#4a5436"/><path d="M0 6h4v30H0" fill="#c9a54a"/><text x="18" y="27" fill="#e6e0c8">SERVIÇO OBRIGATÓRIO</text>
+    <rect x="216" width="126" height="42" rx="4" fill="#262d1e" stroke="#4a5436"/><path d="M216 6h4v30h-4" fill="#c9a54a"/><text x="234" y="27" fill="#e6e0c8">CARREIRA</text>
+    <rect y="54" width="126" height="42" rx="4" fill="#262d1e" stroke="#4a5436"/><path d="M0 60h4v30H0" fill="#c9a54a"/><text x="18" y="81" fill="#e6e0c8">REALIDADE</text>
+    <rect x="138" y="54" width="164" height="42" rx="4" fill="#262d1e" stroke="#4a5436"/><path d="M138 60h4v30h-4" fill="#c9a54a"/><text x="156" y="81" fill="#e6e0c8">VIDA DIFÍCIL</text>
+  </g>
+  <g transform="translate(700 162)">
+    <rect width="414" height="324" rx="5" fill="#171c15" stroke="#4a5436" stroke-width="2"/>
+    <rect x="13" y="13" width="388" height="211" rx="3" fill="url(#sky)"/>
+    <circle cx="337" cy="51" r="16" fill="#e8e4c8" opacity=".9"/>
+    <path d="M13 155H401V224H13Z" fill="url(#ground)"/>
+    <path d="M40 155v-42h63v42M50 113V93h42v20M277 155v-30h100v30M289 125v-22h76v22" fill="#13170f" stroke="#4a5436" stroke-width="2"/>
+    <path d="M40 113h63M277 125h100" stroke="#c9a54a" stroke-width="3" opacity=".75"/>
+    <g fill="#090d09">
+      <circle cx="151" cy="157" r="10"/><path d="M140 168h22l5 42h-32z"/>
+      <circle cx="205" cy="154" r="10"/><path d="M194 165h22l5 45h-32z"/>
+      <circle cx="255" cy="158" r="10"/><path d="M244 169h22l5 41h-32z"/>
+    </g>
+    <path d="M13 224h388" stroke="#4a5436"/>
+    <g font-family="Georgia, serif" font-size="13" fill="#9aa085">
+      <text x="23" y="247">SAÚDE</text><text x="23" y="271">FADIGA</text><text x="23" y="295">MORAL</text>
+    </g>
+    <g>
+      <rect x="86" y="237" width="252" height="8" fill="#10140c" stroke="#4a5436"/><rect x="87" y="238" width="213" height="6" fill="#86b36b"/>
+      <rect x="86" y="261" width="252" height="8" fill="#10140c" stroke="#4a5436"/><rect x="87" y="262" width="75" height="6" fill="#d2674f"/>
+      <rect x="86" y="285" width="252" height="8" fill="#10140c" stroke="#4a5436"/><rect x="87" y="286" width="151" height="6" fill="#86b36b"/>
+    </g>
+    <g font-family="Courier New, monospace" font-size="13" fill="#e6e0c8" text-anchor="end"><text x="379" y="246">84</text><text x="379" y="270">28</text><text x="379" y="294">60</text></g>
+    <text x="23" y="314" font-family="Courier New, monospace" font-size="11" fill="#c9a54a" letter-spacing="1.2">A CENA É DO JOGO · ILUSTRAÇÃO VETORIAL ORIGINAL</text>
+  </g>
+  <g font-family="Georgia, serif" fill="#9aa085" font-size="14">
+    <text x="70" y="552">Ficção inspirada na realidade do serviço militar brasileiro.</text>
+    <text x="1110" y="552" text-anchor="end">GABRIEL LÚCIO DE ARAÚJO</text>
+  </g>
+  <path d="M70 574H1130" stroke="#4a5436" stroke-dasharray="3 8"/>
+</svg>

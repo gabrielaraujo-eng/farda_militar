@@ -2,6 +2,13 @@
 
 > Simulador de vida militar no Brasil, criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
 
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/farda_militar/">
+    <img src="./assets/farda-banner.png" alt="Banner original do FARDA: cena noturna do quartel com recrutas e indicadores de saúde, fadiga e moral do jogo" width="100%" />
+  </a>
+</p>
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/farda_militar/">▶ Jogar FARDA</a></strong></p>
+
 **FARDA** é um jogo de escolhas em que cada semana de serviço cobra uma decisão. Saúde, fadiga, moral, estresse, pelotão, disciplina, família e dinheiro mudam conforme o que você responde, e a história vai sendo escrita no diário do personagem.
 
 ## Jogar

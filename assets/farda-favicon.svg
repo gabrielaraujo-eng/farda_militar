@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">FARDA</title>
+  <rect width="64" height="64" rx="12" fill="#1b2016"/>
+  <path d="M32 6 52 13v17c0 13-8 22-20 28C20 52 12 43 12 30V13z" fill="#262d1e" stroke="#c9a54a" stroke-width="3"/>
+  <path d="M22 44V20h22v6H29v5h13v6H29v7z" fill="#e6e0c8"/>
+  <path d="M18 49h28" stroke="#86b36b" stroke-width="3" stroke-linecap="round"/>
+</svg>

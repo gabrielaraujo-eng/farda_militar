@@ -1,8 +1,79 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FARDA – Simulador de vida militar no Brasil</title>
-<link rel="stylesheet" href="style.css"></head>
-<body><main id="app"></main><div id="toast"></div>
-<script src="js/data.js"></script><script src="js/game.js"></script>
-</body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FARDA — Simulador de vida militar no Brasil</title>
+  <meta name="description" content="Jogue FARDA, um simulador narrativo de vida militar no Brasil. Escolha entre serviço obrigatório, carreira, realidade e vida difícil.">
+  <meta name="keywords" content="FARDA, simulador de vida militar, jogo narrativo, jogo de escolhas, serviço militar brasileiro, jogo para navegador">
+  <meta name="author" content="Gabriel Lúcio de Araújo">
+  <meta name="theme-color" content="#1b2016">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://gabrielaraujo-eng.github.io/farda_militar/">
+  <link rel="icon" type="image/svg+xml" href="./assets/farda-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/farda-favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/farda-favicon-180.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriel Lucio Games">
+  <meta property="og:url" content="https://gabrielaraujo-eng.github.io/farda_militar/">
+  <meta property="og:title" content="FARDA — Simulador de vida militar no Brasil">
+  <meta property="og:description" content="Uma vida de escolhas dentro e fora do quartel. Viva o serviço militar em um jogo narrativo brasileiro com quatro modos e consequências persistentes.">
+  <meta property="og:image" content="https://gabrielaraujo-eng.github.io/farda_militar/assets/farda-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Banner original de FARDA com uma cena noturna do quartel, personagens em silhueta e barras de saúde, fadiga e moral do jogo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FARDA — Simulador de vida militar no Brasil">
+  <meta name="twitter:description" content="Uma vida de escolhas dentro e fora do quartel. Escolha entre serviço obrigatório, carreira, realidade e vida difícil.">
+  <meta name="twitter:image" content="https://gabrielaraujo-eng.github.io/farda_militar/assets/farda-banner.png">
+  <meta name="twitter:image:alt" content="Cena noturna do quartel, silhuetas de recrutas e atributos do jogo FARDA.">
+  <link rel="preload" href="./style.css" as="style">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "FARDA — Simulador de vida militar no Brasil",
+    "description": "Jogo narrativo de escolhas sobre serviço militar no Brasil. O jogador acompanha a vida de um personagem por quatro modos, toma decisões semanais e enfrenta consequências que alteram atributos, relações e o futuro.",
+    "url": "https://gabrielaraujo-eng.github.io/farda_militar/",
+    "image": "https://gabrielaraujo-eng.github.io/farda_militar/assets/farda-banner.png",
+    "inLanguage": "pt-BR",
+    "applicationCategory": "GameApplication",
+    "gamePlatform": "Navegador web",
+    "genre": ["Jogo narrativo", "Simulação", "Jogo de escolhas"],
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Gabriel Lúcio de Araújo",
+      "url": "https://github.com/gabrielaraujo-eng"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <article aria-labelledby="farda-title">
+      <h1 id="farda-title">FARDA</h1>
+      <p class="sub">Simulador narrativo de vida militar no Brasil</p>
+      <p>Em <strong>FARDA</strong>, cada semana no quartel traz uma situação e uma escolha. Cuide da saúde e do descanso, construa laços com o pelotão, mantenha contato com a família e decida se quer seguir carreira ou voltar à vida civil.</p>
+      <h2>Quatro modos de jogo</h2>
+      <ul>
+        <li><strong>Serviço Obrigatório:</strong> da incorporação ao desligamento, com a decisão de continuar ou partir.</li>
+        <li><strong>Carreira:</strong> acompanhe promoções, transferências e os anos de serviço.</li>
+        <li><strong>Realidade:</strong> defina a situação familiar e financeira do personagem; as consequências permanecem.</li>
+        <li><strong>Vida Difícil:</strong> viva uma trajetória em que o quartel se torna a única casa disponível.</li>
+      </ul>
+      <p>O progresso é salvo neste navegador. São três espaços de jogo, diário da trajetória, conquistas e um código para exportar ou importar os saves.</p>
+      <p><em>Obra de ficção inspirada na realidade do serviço militar brasileiro. Não glorifica a guerra e não representa posição oficial de instituição alguma.</em></p>
+      <noscript><p>Ative o JavaScript no navegador para jogar. O conteúdo acima descreve o jogo e seus modos.</p></noscript>
+    </article>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./js/data.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
