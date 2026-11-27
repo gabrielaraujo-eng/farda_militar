@@ -1,7 +1,7 @@
 {
   "name": "FARDA — Simulador de vida militar no Brasil",
   "short_name": "FARDA",
-  "description": "Jogo narrativo de escolhas sobre serviço militar no Brasil.",
+  "description": "Simulador narrativo com quatro modos, 56 situações ilustradas e finais especiais moldados pelas escolhas.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

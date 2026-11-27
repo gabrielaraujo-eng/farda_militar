@@ -27,6 +27,7 @@
 ## Como funciona
 
 - Cada semana apresenta uma situação com duas ou três escolhas, e cada escolha altera os atributos do personagem.
+- A versão expandida oferece 56 situações com cenas SVG próprias, incluindo operações de apoio e missões de fronteira, além de oito rotas especiais de finais condicionadas à trajetória.
 - O soldo cai a cada quatro semanas, com descontos conforme dívidas e família.
 - Fadiga acumulada cobra a saúde, e estresse no limite encerra a história.
 - A cada ano de serviço aparece a decisão de continuar servindo ou dar baixa.
