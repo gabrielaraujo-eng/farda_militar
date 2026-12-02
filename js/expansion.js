@@ -1,4 +1,4 @@
-/* FARDA 3.2.1 — camada de expansão compatível com os saves da versão 2.x */
+/* FARDA 3.3 — camada de expansão compatível com os saves da versão 2.x */
 (() => {
   const OLD = { menu: window.menu, painel: window.painel, tut: window.tut, norm: window.norm, esc: window.esc, fimSem: window.fimSem, sem: window.sem };
   const EXP_VERSION = 31;
@@ -159,7 +159,12 @@
     }
     return d;
   }
-  function renderMenu(){G=null;R(`<h1>FARDA <small class="version">3.2.1</small></h1><p class="sub">Simulador de vida militar no Brasil</p><p>Agora cada semana tem rotina, decisões, atividades e consequências que continuam depois que a tela muda.</p><div class="col"><button onclick="cont()">Continuar</button><button onclick="modos()">Novo jogo</button><button onclick="tut(1)">Como jogar</button><button onclick="conq()">Conquistas</button><button onclick="cfg()">Salvar e importar</button><button onclick="cred()">Créditos</button></div><p class="sub" style="margin-top:34px;font-size:.85rem">Ficção interativa. Não glorifica a guerra.</p>`)}
+  function choiceResult(o){
+    return typeof o[1]==='string'
+      ? o[1]
+      : 'A decisão foi tomada. O que você fez começa a aparecer na rotina do quartel.';
+  }
+  function renderMenu(){G=null;R(`<h1>FARDA <small class="version">3.3</small></h1><p class="sub">Simulador de vida militar no Brasil</p><p>Uma experiência narrativa na linha da 2.2, agora com mais situações e minigames.</p><div class="col"><button onclick="cont()">Continuar</button><button onclick="modos()">Novo jogo</button><button onclick="tut(1)">Como jogar</button><button onclick="conq()">Conquistas</button><button onclick="cfg()">Salvar e importar</button><button onclick="cred()">Créditos</button></div><p class="sub" style="margin-top:34px;font-size:.85rem">Ficção interativa. Não glorifica a guerra.</p>`)}
   window.menu=renderMenu;
   function buildPlan(){
     const eligible=e=>(!e.states||e.states.includes(G.uf))&&(!e.modes||e.modes.includes(G.m))&&(!e.notModes||!e.notModes.includes(G.m))&&(!e.cond||e.cond(G));
@@ -168,19 +173,18 @@
     const pending=G.ag.find(a=>a.w<=G.w&&(extraById[a.id]||EV.find(v=>v.id===a.id)));
     const e=pending?(extraById[pending.id]||EV.find(v=>v.id===pending.id)):((G.w%3===0&&stateChoices.length?stateChoices:choices)[(G.w*7+G.pe)%Math.max(1,choices.length)]||EXTRA[G.w%EXTRA.length]);
     if(pending)G.ag.splice(G.ag.indexOf(pending),1);
-    const plan=[{type:'event',id:e.id,title:e.t,done:false},{type:'challenge',title:G.w%2?'Desafio de memória':'Desafio de logística',done:false}];
-    // O calendário tem sete dias, mas apenas alguns momentos merecem interação.
-    // A variação evita a sensação de checklist: há semanas leves, normais e intensas.
-    if(G.w%5!==1)plan.push({type:G.w%4===0?'mission':'shop',title:G.w%4===0?'Operação Linha de Apoio':'Cantina e cidade',done:false});
-    if(G.w%7===3&&!pending)plan.push({type:'event',id:EXTRA[(G.w+3)%EXTRA.length].id,title:EXTRA[(G.w+3)%EXTRA.length].t,done:false});
+    const plan=[{type:'event',id:e.id,title:e.t,done:false}];
+    // O ritmo continua sendo o da 2.2: uma situação por semana e, às vezes,
+    // um minigame como momento especial, sem agenda ou checklist.
+    if(G.w%3===1)plan.push({type:'challenge',title:G.w%2?'Desafio de memória':'Desafio de logística',done:false});
     return plan;
   }
   function dashboard(){
     migrate(); persist();
     const plan=G.weekPlan||[];
-    const status=plan.length?plan.map((a,i)=>`<div class="activity ${a.done?'done':''}"><b>${i+1}. ${esc(a.title)}</b><span>${a.done?'concluída':'pendente'}</span></div>`).join(''):'<p class="mut">Nenhuma agenda aberta. A próxima semana terá de duas a quatro atividades; os demais dias passam como rotina, descanso ou deslocamento.</p>';
     const bar=k=>`<div class="bar ${INV.includes(k)?'r':''}"><span>${NM[k]}</span><i><s style="width:${G[k]}%"></s></i><b>${G[k]}</b></div>`;
-    R(`<div class="top"><span>${rank()} ${esc(G.nome)}</span><span>${data()}</span><span>${UF[G.uf]}</span></div>${flav()}<div class="stats">${['sa','fa','mo','es','pe','ds'].map(bar).join('')}${G.m==='dif'?'<div class="bar"><span>Família</span><b>ninguém</b></div>':bar('fm')}</div><div class="money">Saldo: <b>R$ ${G.di}</b></div><section class="weekly"><h2>Agenda da semana ${G.w+1}</h2>${status}<button onclick="expNext()">${plan.length?'Continuar agenda':'Abrir agenda semanal'}</button></section><div class="quick"><button class="sm" onclick="pelotao()">Pelotão</button><button class="sm" onclick="mapa()">Mapa e missões</button><button class="sm" onclick="expShop()">Lojas</button><button class="sm" onclick="expInventory()">Inventário</button><button class="sm" onclick="diario()">Diário</button><button class="sm" onclick="menu()">Salvar e sair</button></div>`);
+    const mainLabel=plan.length?'Continuar':'Avançar semana '+(G.w+1);
+    R(`<div class="top"><span>${rank()} ${esc(G.nome)}</span><span>${data()}</span><span>Quartel em ${UF[G.uf]}</span></div>${flav()}${['sa','fa','mo','es','pe','ds'].map(bar).join('')}${G.m==='dif'?'<div class="bar"><span>Família</span><b>ninguém</b></div>':bar('fm')}<p>Dinheiro: <b>R$ ${G.di}</b></p><div class="col"><button onclick="expNext()">${mainLabel}</button><button class="sm" onclick="pelotao()">Pelotão</button><button class="sm" onclick="mapa()">Mapa do Brasil</button><button class="sm" onclick="diario()">Diário</button><button class="sm" onclick="menu()">Salvar e sair</button></div>`);
   }
   window.painel=dashboard;
   window.dashboard=dashboard;
@@ -190,8 +194,7 @@
     const a=G.weekPlan[G.activityIndex]; if(!a){closeWeek();return;} if(a.done){G.activityIndex++;return expNext();}
     if(a.type==='event')return showExtra(extraById[a.id]);
     if(a.type==='challenge')return challenge(a.title);
-    if(a.type==='mission')return missionStart();
-    return expShop(true);
+    return closeWeek();
   }
   window.expNext=expNext;
   function finishActivity(){const a=G.weekPlan[G.activityIndex];if(a)a.done=true;G.stats.activities++;G.activityIndex++;checkAchievements();persist();if(G.activityIndex>=G.weekPlan.length)return closeWeek();expNext();}
@@ -199,8 +202,16 @@
   function closeWeek(){
     G.weekPlan=[];G.activityIndex=0;const old=window.fimSem;window.fimSem=OLD.fimSem;OLD.fimSem();window.fimSem=finishActivity;
   }
-  function showExtra(e){CUR=e;if(!G.vis.includes(e.id))G.vis.push(e.id);R(`<div class="scene">${svg(e.c,e.id)}</div><p class="eyebrow">ATIVIDADE ${G.activityIndex+1} DE ${G.weekPlan.length}</p><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p><div class="col">${e.o.map((o,i)=>`<button onclick="expChoice(${i})"><b>${esc(o[0])}</b><br><span class="mut">Escolha com consequência real</span></button>`).join('')}</div>`)}
-  window.expChoice=function(i){const o=CUR.o[i],fx=o[2]||{};const d=addEffect(fx);if(fx.chain){G.chain[fx.chain]=(G.chain[fx.chain]||0)+1;G.ag.push({id:fx.chain==='nara'?'x_nara_follow':fx.chain,w:G.w+2});}log(`${CUR.t}: ${o[0]}`);R(`<h2>${esc(CUR.t)}</h2><p class="mut">Você escolheu: ${esc(o[0])}</p><div class="res"><p>${esc(o[1])}</p>${d}</div><button onclick="expFinish()">Próxima atividade</button>`);persist()};
+  function showExtra(e){CUR=e;if(!G.vis.includes(e.id))G.vis.push(e.id);R(`<div class="scene">${svg(e.c,e.id)}</div><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p><div class="col">${e.o.map((o,i)=>`<button onclick="expChoice(${i})">${esc(o[0])}</button>`).join('')}</div>`)}
+  window.expChoice=function(i){
+    const o=CUR.o[i];
+    const fx=o[2]&&typeof o[2]==='object'?o[2]:(o[1]&&typeof o[1]==='object'?o[1]:{});
+    const d=addEffect(fx);
+    if(fx.chain){G.chain[fx.chain]=(G.chain[fx.chain]||0)+1;G.ag.push({id:fx.chain==='nara'?'x_nara_follow':fx.chain,w:G.w+2});}
+    log(`${CUR.t}: ${o[0]}`);
+    R(`<h2>${esc(CUR.t)}</h2><p class="mut">Você escolheu: ${esc(o[0])}</p><div class="res"><p>${esc(choiceResult(o))}</p>${d}</div><button onclick="expFinish()">Próxima atividade</button>`);
+    persist();
+  };
   function challenge(title){
     const memory=G.w%2===1; const seq=Array.from({length:memory?4:0},(_,i)=>(G.w*3+i*7)%9+1);
     if(memory)return R(`<h2>${title}</h2><p>Memorize a sequência por alguns segundos e depois reproduza usando os botões. A dificuldade cresce com a experiência.</p><div class="memory-seq" id="memorySeq">${seq.join(' · ')}</div><button onclick="memoryStart('${seq.join(',')}')">Esconder sequência</button>`);
@@ -282,7 +293,7 @@
   window.cfg=function(){oldCfg();};
   const oldDiario=window.diario;
   window.diario=function(f){migrate();const ledger=G.ledger.slice().reverse().slice(0,15).map(x=>`<p class="card"><b>${x.type}</b> · semana ${x.w}<br>${esc(x.text)}${x.value?` (${x.value>0?'+':''}R$ ${x.value})`:''}</p>`).join('');R(`<h2>Diário e linha do tempo</h2><div class="card"><b>Atividades concluídas:</b> ${G.stats.activities} · <b>Minigames:</b> ${G.stats.minigames} · <b>Missões:</b> ${G.stats.missions}<br><b>Total gasto:</b> R$ ${G.stats.spent}</div>${ledger||'<p class="mut">As decisões financeiras e missões aparecerão aqui.</p>'}<button onclick="dashboard()">Voltar</button>`) };
-  window.tut=function(m){R(`<h2>Como jogar FARDA 3.2.1</h2><p>Cada semana abre uma agenda variável com duas a quatro atividades relevantes. Os sete dias continuam existindo no calendário, mas não viram sete telas obrigatórias: os intervalos passam como rotina, descanso, deslocamento ou consequências fora de cena.</p><div class="card"><b>Eventos:</b> escolhas podem agendar consequências futuras.<br><b>Minigames:</b> memória e logística geram resultados reais.<br><b>Missões:</b> possuem etapas e relatório final.<br><b>Economia:</b> lojas e inventário dão utilidade ao soldo.<br><b>Compatibilidade:</b> saves antigos recebem os novos campos automaticamente.</div><p class="mut">A fadiga, saúde, moral, estresse, relações e disciplina continuam funcionando. Pedir ajuda não é fraqueza.</p><button onclick="${m?'menu()':'localStorage.setItem(\'farda_tut\',\'1\');dashboard()'}">${m?'Voltar':'Entendi, entrar no quartel'}</button>`)};
+  window.tut=function(m){R(`<h2>Como jogar FARDA 3.3</h2><p>Cada semana abre uma agenda variável com duas a quatro atividades relevantes. Os sete dias continuam existindo no calendário, mas não viram sete telas obrigatórias: os intervalos passam como rotina, descanso, deslocamento ou consequências fora de cena.</p><div class="card"><b>Eventos:</b> escolhas podem agendar consequências futuras.<br><b>Minigames:</b> memória e logística geram resultados reais.<br><b>Missões:</b> possuem etapas e relatório final.<br><b>Economia:</b> lojas e inventário dão utilidade ao soldo.<br><b>Compatibilidade:</b> saves antigos recebem os novos campos automaticamente.</div><p class="mut">A fadiga, saúde, moral, estresse, relações e disciplina continuam funcionando. Pedir ajuda não é fraqueza.</p><button onclick="${m?'menu()':'localStorage.setItem(\'farda_tut\',\'1\');dashboard()'}">${m?'Voltar':'Entendi, entrar no quartel'}</button>`)};
   const oldLoad=window.load;
   window.load=function(i){oldLoad(i);migrate();dashboard();};
   const oldIniciar=window.iniciar;

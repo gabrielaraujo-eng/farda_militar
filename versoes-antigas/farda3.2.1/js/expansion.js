@@ -159,7 +159,12 @@
     }
     return d;
   }
-  function renderMenu(){G=null;R(`<h1>FARDA <small class="version">3.1</small></h1><p class="sub">Simulador de vida militar no Brasil</p><p>Agora cada semana tem rotina, decisões, atividades e consequências que continuam depois que a tela muda.</p><div class="col"><button onclick="cont()">Continuar</button><button onclick="modos()">Novo jogo</button><button onclick="tut(1)">Como jogar</button><button onclick="conq()">Conquistas</button><button onclick="cfg()">Salvar e importar</button><button onclick="cred()">Créditos</button></div><p class="sub" style="margin-top:34px;font-size:.85rem">Ficção interativa. Não glorifica a guerra.</p>`)}
+  function choiceResult(o){
+    return typeof o[1]==='string'
+      ? o[1]
+      : 'A decisão foi tomada. O que você fez começa a aparecer na rotina do quartel.';
+  }
+  function renderMenu(){G=null;R(`<h1>FARDA <small class="version">3.2.1</small></h1><p class="sub">Simulador de vida militar no Brasil</p><p>Agora cada semana tem rotina, decisões, atividades e consequências que continuam depois que a tela muda.</p><div class="col"><button onclick="cont()">Continuar</button><button onclick="modos()">Novo jogo</button><button onclick="tut(1)">Como jogar</button><button onclick="conq()">Conquistas</button><button onclick="cfg()">Salvar e importar</button><button onclick="cred()">Créditos</button></div><p class="sub" style="margin-top:34px;font-size:.85rem">Ficção interativa. Não glorifica a guerra.</p>`)}
   window.menu=renderMenu;
   function buildPlan(){
     const eligible=e=>(!e.states||e.states.includes(G.uf))&&(!e.modes||e.modes.includes(G.m))&&(!e.notModes||!e.notModes.includes(G.m))&&(!e.cond||e.cond(G));
@@ -178,9 +183,9 @@
   function dashboard(){
     migrate(); persist();
     const plan=G.weekPlan||[];
-    const status=plan.length?plan.map((a,i)=>`<div class="activity ${a.done?'done':''}"><b>${i+1}. ${esc(a.title)}</b><span>${a.done?'concluída':'pendente'}</span></div>`).join(''):'<p class="mut">Nenhuma agenda aberta. A próxima semana terá de duas a quatro atividades; os demais dias passam como rotina, descanso ou deslocamento.</p>';
     const bar=k=>`<div class="bar ${INV.includes(k)?'r':''}"><span>${NM[k]}</span><i><s style="width:${G[k]}%"></s></i><b>${G[k]}</b></div>`;
-    R(`<div class="top"><span>${rank()} ${esc(G.nome)}</span><span>${data()}</span><span>${UF[G.uf]}</span></div>${flav()}<div class="stats">${['sa','fa','mo','es','pe','ds'].map(bar).join('')}${G.m==='dif'?'<div class="bar"><span>Família</span><b>ninguém</b></div>':bar('fm')}</div><div class="money">Saldo: <b>R$ ${G.di}</b></div><section class="weekly"><h2>Agenda da semana ${G.w+1}</h2>${status}<button onclick="expNext()">${plan.length?'Continuar agenda':'Abrir agenda semanal'}</button></section><div class="quick"><button class="sm" onclick="pelotao()">Pelotão</button><button class="sm" onclick="mapa()">Mapa e missões</button><button class="sm" onclick="expShop()">Lojas</button><button class="sm" onclick="expInventory()">Inventário</button><button class="sm" onclick="diario()">Diário</button><button class="sm" onclick="menu()">Salvar e sair</button></div>`);
+    const mainLabel=plan.length?'Continuar':'Avançar semana '+(G.w+1);
+    R(`<div class="top"><span>${rank()} ${esc(G.nome)}</span><span>${data()}</span><span>Quartel em ${UF[G.uf]}</span></div>${flav()}${['sa','fa','mo','es','pe','ds'].map(bar).join('')}${G.m==='dif'?'<div class="bar"><span>Família</span><b>ninguém</b></div>':bar('fm')}<p>Dinheiro: <b>R$ ${G.di}</b></p><div class="col"><button onclick="expNext()">${mainLabel}</button><button class="sm" onclick="pelotao()">Pelotão</button><button class="sm" onclick="mapa()">Mapa e missões</button><button class="sm" onclick="expShop()">Lojas</button><button class="sm" onclick="expInventory()">Inventário</button><button class="sm" onclick="diario()">Diário</button><button class="sm" onclick="menu()">Salvar e sair</button></div>`);
   }
   window.painel=dashboard;
   window.dashboard=dashboard;
@@ -199,8 +204,16 @@
   function closeWeek(){
     G.weekPlan=[];G.activityIndex=0;const old=window.fimSem;window.fimSem=OLD.fimSem;OLD.fimSem();window.fimSem=finishActivity;
   }
-  function showExtra(e){CUR=e;if(!G.vis.includes(e.id))G.vis.push(e.id);R(`<div class="scene">${svg(e.c,e.id)}</div><p class="eyebrow">ATIVIDADE ${G.activityIndex+1} DE ${G.weekPlan.length}</p><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p><div class="col">${e.o.map((o,i)=>`<button onclick="expChoice(${i})"><b>${esc(o[0])}</b><br><span class="mut">Escolha com consequência real</span></button>`).join('')}</div>`)}
-  window.expChoice=function(i){const o=CUR.o[i],fx=o[2]||{};const d=addEffect(fx);if(fx.chain){G.chain[fx.chain]=(G.chain[fx.chain]||0)+1;G.ag.push({id:fx.chain==='nara'?'x_nara_follow':fx.chain,w:G.w+2});}log(`${CUR.t}: ${o[0]}`);R(`<h2>${esc(CUR.t)}</h2><p class="mut">Você escolheu: ${esc(o[0])}</p><div class="res"><p>${esc(o[1])}</p>${d}</div><button onclick="expFinish()">Próxima atividade</button>`);persist()};
+  function showExtra(e){CUR=e;if(!G.vis.includes(e.id))G.vis.push(e.id);R(`<div class="scene">${svg(e.c,e.id)}</div><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p><div class="col">${e.o.map((o,i)=>`<button onclick="expChoice(${i})">${esc(o[0])}</button>`).join('')}</div>`)}
+  window.expChoice=function(i){
+    const o=CUR.o[i];
+    const fx=o[2]&&typeof o[2]==='object'?o[2]:(o[1]&&typeof o[1]==='object'?o[1]:{});
+    const d=addEffect(fx);
+    if(fx.chain){G.chain[fx.chain]=(G.chain[fx.chain]||0)+1;G.ag.push({id:fx.chain==='nara'?'x_nara_follow':fx.chain,w:G.w+2});}
+    log(`${CUR.t}: ${o[0]}`);
+    R(`<h2>${esc(CUR.t)}</h2><p class="mut">Você escolheu: ${esc(o[0])}</p><div class="res"><p>${esc(choiceResult(o))}</p>${d}</div><button onclick="expFinish()">Próxima atividade</button>`);
+    persist();
+  };
   function challenge(title){
     const memory=G.w%2===1; const seq=Array.from({length:memory?4:0},(_,i)=>(G.w*3+i*7)%9+1);
     if(memory)return R(`<h2>${title}</h2><p>Memorize a sequência por alguns segundos e depois reproduza usando os botões. A dificuldade cresce com a experiência.</p><div class="memory-seq" id="memorySeq">${seq.join(' · ')}</div><button onclick="memoryStart('${seq.join(',')}')">Esconder sequência</button>`);
