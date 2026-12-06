@@ -15,10 +15,6 @@
 
 **FARDA 3.3** é a versão narrativa baseada na experiência da 2.2. O jogador atravessa semanas no quartel, encontra situações ilustradas, escolhe como agir e acompanha as consequências nas relações, nos atributos e na trajetória. A 3.3 amplia o conteúdo com novas situações e minigames sem transformar a experiência em uma agenda ou checklist.
 
-## Jogar
-
-- **[Abrir FARDA 3.3 no GitHub Pages](https://gabrielaraujo-eng.github.io/farda_militar/)**
-
 ## Conteúdo atual
 
 A FARDA 3.3 preserva as **86 situações originais** da 2.2 e incorpora aproximadamente **160 acontecimentos narrativos** no conjunto:
