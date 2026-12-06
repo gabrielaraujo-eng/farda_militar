@@ -1,6 +1,7 @@
 # FARDA — versão 3.3
 
 > Simulador de vida militar no Brasil, criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
+![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/farda_militar)
 
 <p align="center">
   <a href="https://gabrielaraujo-eng.github.io/farda_militar/">
