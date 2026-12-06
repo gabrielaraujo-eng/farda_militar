@@ -6,6 +6,7 @@
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/farda_militar)
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/farda_militar)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/farda_militar)
+![Link Checker](https://github.com/gabrielaraujo-eng/farda_militar/actions/workflows/link-checker.yml/badge.svg)
 
 <p align="center">
   <a href="https://gabrielaraujo-eng.github.io/farda_militar/">
